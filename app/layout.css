@@ -1,0 +1,230 @@
+import { Inter, Playfair_Display, JetBrains_Mono } from 'next/font/google'
+import './globals.css'
+
+const inter = Inter({ 
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+  weight: ['300', '400', '500', '600', '700', '800']
+})
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-playfair',
+  weight: ['400', '500', '600', '700']
+})
+
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-mono',
+  weight: ['400', '500', '600']
+})
+
+export const metadata = {
+  title: {
+    default: 'QuoteForge Pro - Enterprise Quote Generator',
+    template: '%s | QuoteForge Pro'
+  },
+  description: 'Professional enterprise-grade quote generator with advanced analytics, categories, and AI integration. Perfect for leadership, innovation, and business inspiration.',
+  keywords: [
+    'professional quotes',
+    'enterprise quote generator', 
+    'leadership quotes',
+    'business inspiration',
+    'innovation quotes',
+    'productivity quotes',
+    'professional development',
+    'enterprise software',
+    'quote analytics',
+    'team inspiration',
+    'corporate quotes',
+    'executive wisdom'
+  ],
+  authors: [{ 
+    name: 'QuoteForge Pro Team',
+    url: 'https://quoteforge-pro.com'
+  }],
+  creator: 'Professional Development Platform',
+  publisher: 'QuoteForge Pro Enterprise',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://quoteforge-pro.vercel.app',
+    siteName: 'QuoteForge Pro',
+    title: 'QuoteForge Pro - Enterprise Quote Generator',
+    description: 'Professional enterprise-grade quote generator with advanced analytics and AI integration.',
+    images: [
+      {
+        url: '/og-image-pro.png',
+        width: 1200,
+        height: 630,
+        alt: 'QuoteForge Pro - Enterprise Quote Generator',
+        type: 'image/png',
+      }
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'QuoteForge Pro - Enterprise Quote Generator',
+    description: 'Professional quote generator with advanced analytics and AI integration.',
+    images: ['/twitter-image-pro.png'],
+    creator: '@quoteforge',
+    site: '@quoteforge'
+  },
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 5,
+    userScalable: true,
+  },
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#1e1b4b' },
+  ],
+  colorScheme: 'dark light',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'QuoteForge Pro',
+    startupImage: [
+      {
+        url: '/apple-startup-640x1136.png',
+        media: '(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)'
+      }
+    ]
+  },
+  formatDetection: {
+    telephone: false,
+    date: false,
+    email: false,
+    address: false,
+  },
+  category: 'productivity',
+  classification: 'business software',
+  other: {
+    'mobile-web-app-capable': 'yes',
+    'apple-mobile-web-app-capable': 'yes',
+    'apple-mobile-web-app-status-bar-style': 'black-translucent',
+    'msapplication-TileColor': '#7c3aed',
+    'msapplication-config': '/browserconfig.xml'
+  }
+}
+
+export default function RootLayout({ children }) {
+  return (
+    <html 
+      lang="en" 
+      className={`${inter.variable} ${playfair.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Favicons */}
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/manifest.json" />
+        
+        {/* Preconnect to external domains */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        
+        {/* Security headers */}
+        <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
+        <meta httpEquiv="Referrer-Policy" content="origin-when-cross-origin" />
+        
+        {/* Performance hints */}
+        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+      </head>
+      <body className={`${inter.className} antialiased overflow-x-hidden bg-slate-900`}>
+        {/* Skip to content for accessibility */}
+        <a 
+          href="#main-content" 
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-purple-600 text-white px-4 py-2 rounded-lg z-50"
+        >
+          Skip to main content
+        </a>
+        
+        <div id="main-content" className="relative min-h-screen">
+          {children}
+        </div>
+        
+        {/* Analytics script placeholder */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              // Professional analytics tracking
+              window.QuoteForgeAnalytics = {
+                track: function(event, data) {
+                  console.log('Analytics Event:', event, data);
+                  // Integration point for Google Analytics, Mixpanel, etc.
+                },
+                pageView: function(page) {
+                  this.track('page_view', { page: page });
+                },
+                quoteGenerated: function(category) {
+                  this.track('quote_generated', { category: category });
+                },
+                quoteFavorited: function(quote) {
+                  this.track('quote_favorited', { author: quote.author, category: quote.category });
+                }
+              };
+              
+              // Performance monitoring
+              window.addEventListener('load', () => {
+                if ('performance' in window) {
+                  const timing = performance.timing;
+                  const loadTime = timing.loadEventEnd - timing.navigationStart;
+                  console.log('Professional App Load Time:', loadTime + 'ms');
+                  
+                  // Track Core Web Vitals
+                  if ('PerformanceObserver' in window) {
+                    new PerformanceObserver((list) => {
+                      list.getEntries().forEach((entry) => {
+                        if (entry.entryType === 'largest-contentful-paint') {
+                          console.log('LCP:', entry.startTime);
+                        }
+                      });
+                    }).observe({ entryTypes: ['largest-contentful-paint'] });
+                  }
+                }
+              });
+            `
+          }}
+        />
+        
+        {/* Service Worker Registration */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                  navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                      console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                      console.log('SW registration failed: ', registrationError);
+                    });
+                });
+              }
+            `
+          }}
+        />
+      </body>
+    </html>
+  )
+}
